@@ -8,26 +8,26 @@ count = 1
 
 [[issues]]
 file = "src/AdapterPlatform.php"
-code = "docblock-type-mismatch"
-message = "Docblock type mismatch for variable `$resource`."
-count = 1
-
-[[issues]]
-file = "src/AdapterPlatform.php"
-code = "impossible-condition"
-message = "This condition (type `false`) will always evaluate to false."
-count = 1
-
-[[issues]]
-file = "src/AdapterPlatform.php"
-code = "impossible-type-comparison"
+code = "docblock-type-contradiction"
 message = "Impossible condition: variable `$resource` (type `string`) can never be `open-resource`."
 count = 1
 
 [[issues]]
 file = "src/AdapterPlatform.php"
-code = "impossible-type-comparison"
+code = "docblock-type-contradiction"
 message = "Impossible type assertion: `$resource` of type `string` can never be `open-resource`."
+count = 1
+
+[[issues]]
+file = "src/AdapterPlatform.php"
+code = "docblock-type-contradiction"
+message = "This condition (type `false`) will always evaluate to false."
+count = 1
+
+[[issues]]
+file = "src/AdapterPlatform.php"
+code = "docblock-type-mismatch"
+message = "Docblock type mismatch for variable `$resource`."
 count = 1
 
 [[issues]]
@@ -62,7 +62,7 @@ count = 1
 
 [[issues]]
 file = "src/AdapterPlatform.php"
-code = "redundant-logical-operation"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant `||` operation: left operand is evaluated and right operand is always falsy."
 count = 1
 
@@ -92,38 +92,14 @@ count = 1
 
 [[issues]]
 file = "src/Connection.php"
-code = "docblock-type-mismatch"
-message = 'Docblock return type `null|resource` is incompatible with native return type `PgSql\Connection|null`.'
-count = 1
-
-[[issues]]
-file = "src/Connection.php"
-code = "impossible-condition"
-message = "This condition (type `false`) will always evaluate to false."
-count = 1
-
-[[issues]]
-file = "src/Connection.php"
 code = "imprecise-type"
 message = "Type `array` in parameter `$connectionInfo` is imprecise, equivalent to `array<array-key, mixed>`."
 count = 1
 
 [[issues]]
 file = "src/Connection.php"
-code = "incompatible-property-type"
-message = 'Property `PhpDb\Pgsql\Connection::$resource` has an incompatible type declaration from docblock.'
-count = 1
-
-[[issues]]
-file = "src/Connection.php"
 code = "invalid-argument"
 message = 'Invalid argument type for argument #1 of `PhpDb\Adapter\Driver\DriverInterface::createResult`: expected `resource`, but found `PgSql\Result`.'
-count = 1
-
-[[issues]]
-file = "src/Connection.php"
-code = "invalid-property-assignment-value"
-message = 'Invalid type for property `$resource`: expected `PgSql\Connection|null`, but got `PgSql\Connection|false`.'
 count = 1
 
 [[issues]]
@@ -135,7 +111,7 @@ count = 1
 [[issues]]
 file = "src/Connection.php"
 code = "invalid-return-statement"
-message = 'Invalid return type for function `PhpDb\Pgsql\Connection::getResource`: expected `null|resource`, but found `PgSql\Connection|null`.'
+message = 'Invalid return type for function `PhpDb\Pgsql\Connection::getResource`: expected `null`, but found `PgSql\Connection|null`.'
 count = 1
 
 [[issues]]
@@ -182,6 +158,12 @@ count = 1
 
 [[issues]]
 file = "src/Connection.php"
+code = "nullable-return-statement"
+message = 'Function `PhpDb\Pgsql\Connection::getResource` is declared to return `null` but possibly returns a nullable value (inferred as `PgSql\Connection|null`).'
+count = 1
+
+[[issues]]
+file = "src/Connection.php"
 code = "possibly-false-argument"
 message = 'Argument #1 of function `pg_fetch_result` is possibly `false`, but parameter type `PgSql\Result` does not accept it.'
 count = 1
@@ -191,18 +173,6 @@ file = "src/Connection.php"
 code = "possibly-null-argument"
 message = 'Argument #1 of function `pg_query` is possibly `null`, but parameter type `PgSql\Connection|string` does not accept it.'
 count = 6
-
-[[issues]]
-file = "src/Connection.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of function `pg_set_client_encoding` is possibly `null`, but parameter type `PgSql\Connection|string` does not accept it.'
-count = 1
-
-[[issues]]
-file = "src/Connection.php"
-code = "redundant-comparison"
-message = "Redundant `===` comparison: left-hand side is never identical to right-hand side."
-count = 1
 
 [[issues]]
 file = "src/Connection.php"
@@ -232,12 +202,6 @@ count = 1
 file = "src/Connection.php"
 code = "unhandled-thrown-type"
 message = 'Potentially unhandled exception `PhpDb\Adapter\Exception\RuntimeException` in `PhpDb\Pgsql\Connection::rollback`.'
-count = 1
-
-[[issues]]
-file = "src/Connection.php"
-code = "unhandled-thrown-type"
-message = 'Potentially unhandled exception `PhpDb\Adapter\Exception\RuntimeException` in `{closure:src/Connection.php:106:27}`.'
 count = 1
 
 [[issues]]
@@ -338,12 +302,6 @@ count = 1
 
 [[issues]]
 file = "src/Container/PdoConnectionInterfaceFactory.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `PhpDb\Adapter\Exception\InvalidConnectionParametersException::__construct`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Container/PdoConnectionInterfaceFactory.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 2
@@ -370,7 +328,7 @@ count = 1
 file = "src/Container/PdoDriverInterfaceFactory.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 2
+count = 1
 
 [[issues]]
 file = "src/Container/PdoDriverInterfaceFactory.php"
@@ -482,12 +440,6 @@ count = 1
 
 [[issues]]
 file = "src/Driver.php"
-code = "invalid-argument"
-message = 'Invalid argument type for argument #1 of `PhpDb\Pgsql\Statement::initialize`: expected `PgSql\Connection`, but found `null|resource`.'
-count = 1
-
-[[issues]]
-file = "src/Driver.php"
 code = "missing-property-type"
 message = "Property `$options` is missing a type hint."
 count = 1
@@ -502,12 +454,6 @@ count = 1
 file = "src/Driver.php"
 code = "possibly-invalid-argument"
 message = 'Possible argument type mismatch for argument #1 of `PhpDb\Pgsql\Result::initialize`: expected `PgSql\Result`, but possibly received `PgSql\Result|resource`.'
-count = 1
-
-[[issues]]
-file = "src/Driver.php"
-code = "possibly-null-argument"
-message = 'Argument #1 of method `PhpDb\Pgsql\Statement::initialize` is possibly `null`, but parameter type `PgSql\Connection` does not accept it.'
 count = 1
 
 [[issues]]
@@ -542,6 +488,18 @@ count = 1
 
 [[issues]]
 file = "src/Metadata/Source.php"
+code = "invalid-argument"
+message = "Invalid argument type for argument #2 of `implode`: expected `array<array-key, Stringable|null|scalar>|null`, but found `non-empty-list<array{0: string('column_name'), 'referenced_column_name': string('kcu2')}|array{0: string('table_name'), 'referenced_table_name': string('kcu2')}|array{0: string('table_schema'), 'referenced_table_schema': string('kcu2')}|list{string('cc')|string('kcu')|string('rc')|string('t')|string('tc'), string('check_clause')|string('column_name')|string('constraint_name')|string('constraint_type')|string('delete_rule')|string('match_option')|string('table_name')|string('update_rule')}>`."
+count = 1
+
+[[issues]]
+file = "src/Metadata/Source.php"
+code = "invalid-argument"
+message = "Invalid argument type for argument #2 of `implode`: expected `array<array-key, Stringable|null|scalar>|null`, but found `non-empty-list<list{string('t'), string('table_name')}|list{string('t'), string('table_type')}|list{string('v'), string('check_option')}|list{string('v'), string('is_updatable')}|list{string('v'), string('view_definition')}>`."
+count = 1
+
+[[issues]]
+file = "src/Metadata/Source.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `DateTime::__construct`: expected `string`, but found `nonnull`."
 count = 1
@@ -549,32 +507,32 @@ count = 1
 [[issues]]
 file = "src/Metadata/Source.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `array_change_key_case`: expected `array<string, ('V.array_change_key_case() extends mixed)>`, but found `mixed`."
+message = "Invalid argument type for argument #1 of `array_change_key_case`: expected `array<('K.array_change_key_case() extends array-key), ('V.array_change_key_case() extends mixed)>`, but found `mixed`."
 count = 1
 
 [[issues]]
 file = "src/Metadata/Source.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 23
+count = 7
 
 [[issues]]
 file = "src/Metadata/Source.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 6
+count = 2
 
 [[issues]]
 file = "src/Metadata/Source.php"
 code = "mixed-property-type-coercion"
-message = "A value with a less specific type `array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas': array{}|non-empty-list<mixed>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>}` is being assigned to property `$data` (array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>})."
+message = "A value with a less specific type `array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints': non-empty-array<string, array<string, array<string, array{'check_clause'?: mixed, 'columns'?: list<mixed>, 'constraint_name'?: string, 'constraint_type'?: mixed, 'delete_rule'?: mixed, 'match_option'?: mixed, 'referenced_columns'?: list<mixed>, 'referenced_table_name'?: mixed, 'referenced_table_schema'?: mixed, 'table_name'?: mixed, 'update_rule'?: mixed}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>}` is being assigned to property `$data` (array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>})."
 count = 1
 
 [[issues]]
 file = "src/Metadata/Source.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #2 of `implode`: expected `array<array-key, Stringable|null|scalar>|null`, but possibly received `non-empty-list<void>`."
-count = 4
+code = "mixed-property-type-coercion"
+message = "A value with a less specific type `array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers': non-empty-array<string, array<string, array{'action_condition': mixed, 'action_order': mixed, 'action_orientation': mixed, 'action_reference_new_row': string, 'action_reference_new_table': mixed, 'action_reference_old_row': string, 'action_reference_old_table': mixed, 'action_statement': mixed, 'action_timing': mixed, 'created': DateTime|null, 'event_manipulation': mixed, 'event_object_catalog': mixed, 'event_object_schema': mixed, 'event_object_table': mixed}|array{'action_reference_new_row': string('NEW'), 'action_reference_old_row': string('OLD'), 'created': DateTime|null, ...<int|string, mixed>}>>}` is being assigned to property `$data` (array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>})."
+count = 1
 
 [[issues]]
 file = "src/Metadata/Source.php"
@@ -587,36 +545,6 @@ file = "src/Metadata/Source.php"
 code = "possibly-null-operand"
 message = "Possibly null right operand used in string concatenation (type `null|string`)."
 count = 1
-
-[[issues]]
-file = "src/Metadata/Source.php"
-code = "property-type-coercion"
-message = "A value of a less specific type `array{'columns': non-empty-array<string, array<string, array<array-key, array{'character_maximum_length': mixed, 'character_octet_length': mixed, 'column_default': mixed, 'data_type': mixed, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': mixed, 'numeric_scale': mixed, 'numeric_unsigned': bool|null, 'ordinal_position': mixed}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>}` is being assigned to property `$data` (array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>})."
-count = 1
-
-[[issues]]
-file = "src/Metadata/Source.php"
-code = "property-type-coercion"
-message = "A value of a less specific type `array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints': non-empty-array<string, array<string, array<array-key, array{'check_clause'?: mixed, 'columns'?: list<mixed>, 'constraint_name'?: mixed, 'constraint_type'?: mixed, 'delete_rule'?: mixed, 'match_option'?: mixed, 'referenced_columns'?: list<mixed>, 'referenced_table_name'?: mixed, 'referenced_table_schema'?: mixed, 'table_name'?: mixed, 'update_rule'?: mixed}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>}` is being assigned to property `$data` (array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>})."
-count = 1
-
-[[issues]]
-file = "src/Metadata/Source.php"
-code = "property-type-coercion"
-message = "A value of a less specific type `array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names': non-empty-array<string, array<array-key, array{'check_option'?: mixed, 'is_updatable'?: bool|null, 'table_type': mixed, 'view_definition'?: mixed}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>}` is being assigned to property `$data` (array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>})."
-count = 1
-
-[[issues]]
-file = "src/Metadata/Source.php"
-code = "property-type-coercion"
-message = "A value of a less specific type `array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers': non-empty-array<string, array<array-key, array{'action_condition': mixed, 'action_order': mixed, 'action_orientation': mixed, 'action_reference_new_row': string, 'action_reference_new_table': mixed, 'action_reference_old_row': string, 'action_reference_old_table': mixed, 'action_statement': mixed, 'action_timing': mixed, 'created': DateTime|null, 'event_manipulation': mixed, 'event_object_catalog': mixed, 'event_object_schema': mixed, 'event_object_table': mixed}|array{'action_reference_new_row': string('NEW'), 'action_reference_old_row': string('OLD'), 'created': DateTime|null, ...<string, mixed>}>>}` is being assigned to property `$data` (array{'columns'?: array<string, array<string, array<string, array{'character_maximum_length': int|null|string, 'character_octet_length': int|null|string, 'column_default': bool|int|null|string, 'data_type': string, 'erratas': array<string, mixed>, 'is_nullable': bool|null, 'numeric_precision': int|null|string, 'numeric_scale': int|null|string, 'numeric_unsigned': bool|null, 'ordinal_position': int|null|string}>>>, 'constraint_keys'?: array<string, list<array{'column_name': string, 'constraint_name': string, 'ordinal_position': int, 'table_name': string}>>, 'constraint_references'?: array<string, list<array{'constraint_name': string, 'delete_rule': string, 'referenced_column_name': string, 'referenced_table_name': string, 'update_rule': string}>>, 'constraints'?: array<string, array<string, array<string, array{'check_clause'?: string, 'columns'?: list<string>, 'constraint_type'?: string, 'delete_rule'?: string, 'match_option'?: string, 'referenced_columns'?: list<string>, 'referenced_table_name'?: string, 'referenced_table_schema'?: string, 'update_rule'?: string}>>>, 'schemas'?: list<string>, 'table_names'?: array<string, array<string, array{'check_option'?: null|string, 'is_updatable'?: bool|null, 'table_type': string, 'view_definition'?: null|string}>>, 'triggers'?: array<string, array<string, array{'action_condition': null|string, 'action_order': string, 'action_orientation': string, 'action_reference_new_row': string, 'action_reference_new_table': null|string, 'action_reference_old_row': string, 'action_reference_old_table': null|string, 'action_statement': string, 'action_timing': string, 'created': DateTime|null, 'event_manipulation': string, 'event_object_catalog': string, 'event_object_schema': string, 'event_object_table': string}>>})."
-count = 1
-
-[[issues]]
-file = "src/Metadata/Source.php"
-code = "reference-constraint-violation"
-message = "Invalid assignment to by-reference parameter `$c`."
-count = 7
 
 [[issues]]
 file = "src/Pdo/Connection.php"
@@ -670,18 +598,12 @@ count = 1
 file = "src/Pdo/Connection.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 4
+count = 3
 
 [[issues]]
 file = "src/Pdo/Connection.php"
 code = "mixed-return-statement"
 message = 'Could not infer a precise return type for function `PhpDb\Pgsql\Pdo\Connection::getCurrentSchema`. Saw type `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Pdo/Connection.php"
-code = "mixed-return-statement"
-message = 'Could not infer a precise return type for function `PhpDb\Pgsql\Pdo\Connection::getLastGeneratedValue`. Saw type `mixed`.'
 count = 1
 
 [[issues]]
@@ -694,7 +616,13 @@ count = 2
 file = "src/Pdo/Connection.php"
 code = "redundant-condition"
 message = "This condition (type `true`) will always evaluate to true."
-count = 2
+count = 1
+
+[[issues]]
+file = "src/Pdo/Connection.php"
+code = "redundant-condition-given-docblock-type"
+message = "This condition (type `true`) will always evaluate to true."
+count = 1
 
 [[issues]]
 file = "src/Pdo/Connection.php"
@@ -724,18 +652,6 @@ count = 1
 file = "src/Pdo/Driver.php"
 code = "invalid-property-assignment-value"
 message = 'Invalid type for property `$connection`: expected `(PhpDb\Adapter\Driver\PdoConnectionInterface&PhpDb\Adapter\Driver\AbstractConnection&PhpDb\Adapter\Driver\PdoDriverAwareInterface)|PDO`, but got `(PhpDb\Adapter\Driver\PdoConnectionInterface&PhpDb\Adapter\Driver\PdoDriverAwareInterface)|PDO`.'
-count = 1
-
-[[issues]]
-file = "src/Pdo/Driver.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `PhpDb\Adapter\Driver\Pdo\Result::initialize`: expected `false|int|null|string`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Pdo/Driver.php"
-code = "non-existent-method"
-message = "Method `getlastgeneratedvalue` does not exist on type `PDO`."
 count = 1
 
 [[issues]]
@@ -782,8 +698,8 @@ count = 1
 
 [[issues]]
 file = "src/Statement.php"
-code = "docblock-type-mismatch"
-message = 'Docblock return type `false|resource` is incompatible with native return type `PgSql\Result|false`.'
+code = "falsable-return-statement"
+message = '''Function `PhpDb\Pgsql\Statement::getResource` is declared to return `false` but possibly returns 'false' (inferred as `PgSql\Result|false`).'''
 count = 1
 
 [[issues]]
@@ -808,12 +724,12 @@ count = 1
 file = "src/Statement.php"
 code = "invalid-property-assignment-value"
 message = "Invalid type for property `$sql`: expected `string`, but got `null|string`."
-count = 2
+count = 1
 
 [[issues]]
 file = "src/Statement.php"
 code = "invalid-return-statement"
-message = 'Invalid return type for function `PhpDb\Pgsql\Statement::getResource`: expected `false|resource`, but found `PgSql\Result|false`.'
+message = 'Invalid return type for function `PhpDb\Pgsql\Statement::getResource`: expected `false`, but found `PgSql\Result|false`.'
 count = 1
 
 [[issues]]
@@ -826,12 +742,6 @@ count = 1
 file = "src/Statement.php"
 code = "mixed-property-type-coercion"
 message = "A value with a less specific type `nonnull` is being assigned to property `$bufferResults` (bool)."
-count = 1
-
-[[issues]]
-file = "src/Statement.php"
-code = "possibly-null-argument"
-message = "Argument #3 of function `pg_prepare` is possibly `null`, but parameter type `string` does not accept it."
 count = 1
 
 [[issues]]

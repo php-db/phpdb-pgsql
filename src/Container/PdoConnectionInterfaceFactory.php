@@ -35,15 +35,16 @@ final class PdoConnectionInterfaceFactory
                 'Container is missing a config service',
             );
         }
-        $config         = $container->get('config');
-        $connectionInfo = $options['connection']
-            ?? $config[$requestedName]['connection']
-            ?? $config[AdapterInterface::class]['adapters'][$requestedName]['connection']
+        $config = $container->get('config');
+        $connectionInfo =
+            $options['connection']
+                ?? $config[$requestedName]['connection']
+                ?? $config[AdapterInterface::class]['adapters'][$requestedName]['connection']
                 ?? null;
         if (null === $connectionInfo || ! is_array($connectionInfo) || [] === $connectionInfo) {
             throw new InvalidConnectionParametersException(
                 'Connection configuration must be an array of parameters',
-                $connectionInfo,
+                is_array($connectionInfo) ? $connectionInfo : [],
             );
         }
         return new Pdo\Connection($connectionInfo);
