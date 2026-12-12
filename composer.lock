@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "31a58cde9b61cae57b793514ce86a163",
+    "content-hash": "460d9614b009c60839adf57100a5bfc3",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -4579,7 +4579,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "~8.3.0 || ~8.4.0 || ~8.5.0"
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
     },
     "platform-dev": {
         "ext-pdo_pgsql": "*",
