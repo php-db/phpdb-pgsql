@@ -28,12 +28,14 @@ final class ConnectionInterfaceFactory
         string $requestedName,
         ?array $options = null,
     ): ConnectionInterface&Connection {
-        if (! is_array($options['connection']) || [] === $options['connection']) {
+        /** @var mixed $connectionInfo */
+        $connectionInfo = $options['connection'] ?? null;
+        if (! is_array($connectionInfo) || [] === $connectionInfo) {
             throw new InvalidConnectionParametersException(
                 'Connection configuration must be an array of parameters passed via $options["connection"]',
-                $options['connection'],
+                [],
             );
         }
-        return new Connection($options['connection']);
+        return new Connection($connectionInfo);
     }
 }

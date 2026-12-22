@@ -218,26 +218,8 @@ count = 1
 
 [[issues]]
 file = "src/Container/ConnectionInterfaceFactory.php"
-code = "mixed-argument"
-message = 'Invalid argument type for argument #2 of `PhpDb\Adapter\Exception\InvalidConnectionParametersException::__construct`: expected `array<array-key, mixed>`, but found `mixed`.'
-count = 1
-
-[[issues]]
-file = "src/Container/ConnectionInterfaceFactory.php"
 code = "non-existent-use-import"
 message = 'Imported class, interface, trait, or enum `PhpDb\Adapter\Pgsql\Exception\ContainerException` does not exist.'
-count = 1
-
-[[issues]]
-file = "src/Container/ConnectionInterfaceFactory.php"
-code = "possibly-null-array-access"
-message = "Cannot perform array access on possibly `null` value."
-count = 1
-
-[[issues]]
-file = "src/Container/ConnectionInterfaceFactory.php"
-code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key `string('connection')` accessed on `array<array-key, mixed>`."
 count = 1
 
 [[issues]]
